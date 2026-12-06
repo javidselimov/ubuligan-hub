@@ -1,0 +1,5 @@
+{
+  "owners": ["ubuligan-skills"],
+  "topics": ["agent-skills", "claude-skill", "claude-skills", "agent-skill"],
+  "maxReposPerTopic": 300
+}

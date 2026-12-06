@@ -1,0 +1,32 @@
+# Field ids (repo, path, note) are used by the site to prefill this form
+# (src/features/submit-skill/lib/build-issue-url.ts). Labels are parsed by
+# scripts/add-to-registry.mjs — keep "Repository" and "Skill folder" as-is.
+name: Add a skill
+description: Add a public GitHub repo with SKILL.md files to the directory
+title: "[add-skill] "
+labels: ["add-skill"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A bot checks the repo for `SKILL.md` files, adds it to `registry/repos.json`
+        and rebuilds the index. Nothing else is needed.
+  - type: input
+    id: repo
+    attributes:
+      label: Repository
+      description: "`owner/repo` or `https://github.com/owner/repo`"
+      placeholder: ubuligan-skills/brutal-code-review
+    validations:
+      required: true
+  - type: input
+    id: path
+    attributes:
+      label: Skill folder
+      description: Optional — only index SKILL.md files under this folder.
+      placeholder: skills/my-skill
+  - type: textarea
+    id: note
+    attributes:
+      label: Note
+      description: Optional — anything reviewers should know.

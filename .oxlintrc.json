@@ -1,0 +1,277 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "options": {
+    "typeAware": true
+  },
+  "plugins": ["typescript", "react", "jsx-a11y", "import", "unicorn", "oxc", "vitest"],
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
+  },
+  "ignorePatterns": [
+    "dist/**",
+    "coverage/**",
+    "playwright-report/**",
+    "test-results/**",
+    "src/shared/ui/**",
+    "src/routeTree.gen.ts",
+    "public/**"
+  ],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/exhaustive-deps": "error",
+    "react/only-export-components": [
+      "warn",
+      {
+        "allowConstantExport": true
+      }
+    ],
+    "react/react-in-jsx-scope": "off",
+    "typescript/no-floating-promises": "error",
+    "typescript/no-misused-promises": [
+      "error",
+      {
+        "checksVoidReturn": {
+          "attributes": false
+        }
+      }
+    ],
+    "typescript/consistent-type-imports": [
+      "error",
+      {
+        "prefer": "type-imports",
+        "fixStyle": "inline-type-imports"
+      }
+    ],
+    "typescript/no-explicit-any": "warn",
+    "no-unused-vars": [
+      "warn",
+      {
+        "vars": "all",
+        "varsIgnorePattern": "^_",
+        "args": "after-used",
+        "argsIgnorePattern": "^_"
+      }
+    ],
+    "import/no-duplicates": [
+      "error",
+      {
+        "prefer-inline": true
+      }
+    ],
+    "import/no-cycle": "error",
+    "eqeqeq": ["error", "always"],
+    "prefer-const": "error",
+    "no-var": "error",
+    "no-debugger": "error",
+    "no-console": [
+      "warn",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "no-restricted-imports": [
+      "error",
+      {
+        "paths": [
+          {
+            "name": "axios",
+            "message": "Use http from @/shared/api"
+          }
+        ],
+        "patterns": [
+          {
+            "group": ["@/views/*/*", "@/widgets/*/*", "@/features/*/*", "@/entities/*/*"],
+            "message": "Import slices only through their public API (index.ts)"
+          }
+        ]
+      }
+    ],
+    "import/no-unassigned-import": "off"
+  },
+  "overrides": [
+    {
+      "files": ["src/shared/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "axios",
+                "message": "Use http from @/shared/api"
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@/app/*",
+                  "@/routes/*",
+                  "@/views/*",
+                  "@/widgets/*",
+                  "@/features/*",
+                  "@/entities/*"
+                ],
+                "message": "FSD: shared imports only shared"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/shared/api/**"],
+      "rules": {
+        "no-restricted-imports": "off",
+        "import/no-named-as-default-member": "off"
+      }
+    },
+    {
+      "files": ["src/entities/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "axios",
+                "message": "Use http from @/shared/api"
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@/app/*",
+                  "@/routes/*",
+                  "@/views/*",
+                  "@/widgets/*",
+                  "@/features/*",
+                  "@/entities/*"
+                ],
+                "message": "FSD: entities import only shared (same slice: relative imports)"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/features/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "axios",
+                "message": "Use http from @/shared/api"
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@/app/*",
+                  "@/routes/*",
+                  "@/views/*",
+                  "@/widgets/*",
+                  "@/features/*",
+                  "@/entities/*/*"
+                ],
+                "message": "FSD: features import entities (public API) and shared"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/widgets/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "axios",
+                "message": "Use http from @/shared/api"
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@/app/*",
+                  "@/routes/*",
+                  "@/views/*",
+                  "@/widgets/*",
+                  "@/features/*/*",
+                  "@/entities/*/*"
+                ],
+                "message": "FSD: widgets import features, entities (public API) and shared"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/views/**"],
+      "rules": {
+        "no-restricted-imports": [
+          "error",
+          {
+            "paths": [
+              {
+                "name": "axios",
+                "message": "Use http from @/shared/api"
+              }
+            ],
+            "patterns": [
+              {
+                "group": [
+                  "@/app/*",
+                  "@/routes/*",
+                  "@/views/*",
+                  "@/widgets/*/*",
+                  "@/features/*/*",
+                  "@/entities/*/*"
+                ],
+                "message": "FSD: views import widgets, features, entities (public API) and shared"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "files": ["src/routes/**"],
+      "rules": {
+        "react/only-export-components": "off"
+      }
+    },
+    {
+      "files": ["**/*.tsx"],
+      "rules": {
+        "max-lines": [
+          "error",
+          {
+            "max": 150,
+            "skipBlankLines": true,
+            "skipComments": true
+          }
+        ]
+      }
+    },
+    {
+      "files": ["**/*.test.tsx", "**/*.test.ts"],
+      "rules": {
+        "max-lines": "off"
+      }
+    },
+    {
+      "files": ["scripts/**"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ]
+}

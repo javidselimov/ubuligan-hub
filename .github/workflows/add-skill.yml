@@ -1,0 +1,75 @@
+name: Add skill from issue
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: registry # shared with build-index.yml — one writer at a time
+  cancel-in-progress: false
+
+jobs:
+  add:
+    if: >-
+      github.event.issue.state == 'open' &&
+      (contains(github.event.issue.labels.*.name, 'add-skill') ||
+       startsWith(github.event.issue.title, '[add-skill]'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+
+      - id: add
+        name: Validate repo and update registry
+        run: node scripts/add-to-registry.mjs
+        env:
+          # untrusted input: passed via env, never interpolated into the script
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Rebuild index
+        if: steps.add.outputs.result == 'added'
+        run: node scripts/build-index.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Commit
+        if: steps.add.outputs.result == 'added'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add registry/repos.json public/skills.json
+          git commit -m "feat(registry): add skill from #${ISSUE_NUMBER}"
+          git pull --rebase
+          git push
+
+      - name: Reply on the issue
+        if: always() && steps.add.outputs.result != ''
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          RESULT: ${{ steps.add.outputs.result }}
+          MESSAGE: ${{ steps.add.outputs.message }}
+        run: |
+          case "$RESULT" in
+            added)
+              gh issue comment "$ISSUE_NUMBER" --body "✅ $MESSAGE It will appear on the site after the next deploy."
+              gh issue close "$ISSUE_NUMBER" --reason completed ;;
+            exists)
+              gh issue comment "$ISSUE_NUMBER" --body "ℹ️ $MESSAGE"
+              gh issue close "$ISSUE_NUMBER" --reason "not planned" ;;
+            *)
+              gh issue comment "$ISSUE_NUMBER" --body "❌ $MESSAGE Edit the issue to try again." ;;
+          esac
