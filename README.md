@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/banner.jpeg" alt="ubuligan-hub" width="100%">
+</p>
+
 # ubuligan-hub
 
 An open directory of agent skills (`SKILL.md`) for Claude Code, Codex, Cursor and friends —
