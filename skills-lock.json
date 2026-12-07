@@ -1,0 +1,68 @@
+{
+  "skills": {
+    "brutal-code-review": {
+      "commit": "473c4b92680ad262a0f13a87af6fd5f03f640062",
+      "computedHash": "ec955b4e4a5eac5be882fb01a4c94a704d74c2ad7ecb744963beec788b02787b",
+      "skillPath": "skills/brutal-code-review/SKILL.md",
+      "source": "ubuligan-skills/brutal-code-review",
+      "sourceType": "github"
+    },
+    "fatality": {
+      "commit": "0de181e83ae23cfc7f2bde7a09e4e56169d799ef",
+      "computedHash": "cbca6c7bef9d0a25de22dd477b5651a108c9ce5789c4f4a4cf38b77c58dfe32e",
+      "skillPath": "skills/fatality/SKILL.md",
+      "source": "ubuligan-skills/fatality",
+      "sourceType": "github"
+    },
+    "fatality-architecture": {
+      "commit": "0de181e83ae23cfc7f2bde7a09e4e56169d799ef",
+      "computedHash": "99ea01ceabae7377a214f8873f47fa73792f7e6572d7ced2311730930ae66cc2",
+      "skillPath": "skills/fatality-architecture/SKILL.md",
+      "source": "ubuligan-skills/fatality",
+      "sourceType": "github"
+    },
+    "fatality-fix": {
+      "commit": "0de181e83ae23cfc7f2bde7a09e4e56169d799ef",
+      "computedHash": "e53b9c539443a318e21ff0bb533b24f7333fcf9664098bb68c0f1210d605bb97",
+      "skillPath": "skills/fatality-fix/SKILL.md",
+      "source": "ubuligan-skills/fatality",
+      "sourceType": "github"
+    },
+    "fatality-performance": {
+      "commit": "0de181e83ae23cfc7f2bde7a09e4e56169d799ef",
+      "computedHash": "074a86596654ad3c7d408ae3acd6254d6cc6820ea60b36d6a2b5d1f10d501657",
+      "skillPath": "skills/fatality-performance/SKILL.md",
+      "source": "ubuligan-skills/fatality",
+      "sourceType": "github"
+    },
+    "fatality-review": {
+      "commit": "0de181e83ae23cfc7f2bde7a09e4e56169d799ef",
+      "computedHash": "bee147e346e501a2c62a3f9aaed83961bdc5a279c8b4f0002ee269d43bafd6e9",
+      "skillPath": "skills/fatality-review/SKILL.md",
+      "source": "ubuligan-skills/fatality",
+      "sourceType": "github"
+    },
+    "fatality-security": {
+      "commit": "0de181e83ae23cfc7f2bde7a09e4e56169d799ef",
+      "computedHash": "9e37fdb30d79e98ede4f3ccba3a1fe1518bc562e63be24c12ec2f92be95a4fc3",
+      "skillPath": "skills/fatality-security/SKILL.md",
+      "source": "ubuligan-skills/fatality",
+      "sourceType": "github"
+    },
+    "fatality-testing": {
+      "commit": "0de181e83ae23cfc7f2bde7a09e4e56169d799ef",
+      "computedHash": "1e0c48b82e78083ee4714418fe96486ef5bdf0564a9536e59df4ad3ee455012e",
+      "skillPath": "skills/fatality-testing/SKILL.md",
+      "source": "ubuligan-skills/fatality",
+      "sourceType": "github"
+    },
+    "yaddash": {
+      "commit": "981bfd77afb6a29f8e8fbfafa561dd1b22c15788",
+      "computedHash": "508ff5b48d46e0a1468a99a7ce1ff46e38b433d82f954d27be6f86619233931f",
+      "skillPath": "SKILL.md",
+      "source": "ubuligan-skills/yaddash",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

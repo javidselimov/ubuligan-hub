@@ -6,3 +6,8 @@ src/routeTree.gen.ts
 package-lock.json
 public/skills.json
 CLAUDE.md
+
+# vendored agent skills (pinned by hash in skills-lock.json)
+.agents
+.claude
+skills-lock.json

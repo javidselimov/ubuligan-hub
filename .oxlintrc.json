@@ -15,7 +15,9 @@
     "test-results/**",
     "src/shared/ui/**",
     "src/routeTree.gen.ts",
-    "public/**"
+    "public/**",
+    ".agents/**",
+    ".claude/**"
   ],
   "rules": {
     "react/rules-of-hooks": "error",
