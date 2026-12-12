@@ -6,6 +6,12 @@
     "issue": 2
   },
   {
+    "repo": "nymphar-ai/lead-scorer-plugin",
+    "path": "plugins/lead-scorer-outreach/skills",
+    "addedAt": "2026-12-12",
+    "issue": 3
+  },
+  {
     "repo": "ubuligan-skills/brutal-code-review",
     "addedAt": "2026-12-06"
   },
