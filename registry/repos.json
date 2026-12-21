@@ -18,6 +18,12 @@
     "issue": 3
   },
   {
+    "repo": "Orkas-AI/Orkas-VideoStudio",
+    "path": "packages/skills/video-studio",
+    "addedAt": "2026-12-21",
+    "issue": 5
+  },
+  {
     "repo": "ubuligan-skills/brutal-code-review",
     "addedAt": "2026-12-06"
   },
